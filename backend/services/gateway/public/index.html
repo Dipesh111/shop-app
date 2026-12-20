@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop - Login</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Shop</h1>
+    <form id="login-form" novalidate>
+      <label>Username
+        <input data-test="username" name="username" autocomplete="username">
+      </label>
+      <label>Password
+        <input data-test="password" name="password" type="password" autocomplete="current-password">
+      </label>
+      <button type="submit" data-test="login-button">Login</button>
+      <p class="error" data-test="error" role="alert" hidden></p>
+    </form>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

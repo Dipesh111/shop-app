@@ -1,0 +1,13 @@
+node_modules/
+test-results/
+reports/
+playwright-report/
+playwright/.auth/
+.env
+.env.secrets
+certs/*
+!certs/.gitkeep
+*.log
+.DS_Store
+allure-results/
+allure-report/

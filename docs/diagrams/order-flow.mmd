@@ -1,0 +1,37 @@
+sequenceDiagram
+  autonumber
+  actor U as User / Playwright
+  participant G as gateway
+  participant O as order-service
+  participant I as inventory-service
+  participant P as payment-service
+  participant N as notification-service
+  participant T as trace-service
+  U->>G: POST /api/orders (JWT)
+  G->>O: forward + x-correlation-id
+  O->>I: GET /products/sku (REST)
+  I-->>O: price
+  O-->>U: 201 PENDING
+  O-)I: OrderCreated (orders.events)
+  alt stock available
+    I-)P: StockReserved (inventory.events)
+    alt card ok
+      P-)O: PaymentProcessed (payments.events)
+      O-)N: OrderConfirmed (orders.events)
+      Note over O: status CONFIRMED
+    else card declined
+      P-)O: PaymentFailed
+      P-)I: PaymentFailed
+      I-)I: StockReleased (compensation)
+      O-)N: OrderCancelled (card_declined)
+    end
+  else out of stock
+    I-)O: StockRejected
+    O-)N: OrderCancelled (out_of_stock)
+  end
+  N-)N: NotificationSent
+  Note over G,N: every hop publishes a span to trace.events
+  N-->>T: spans collected per correlation id
+  U->>G: GET /api/traces/correlationId
+  G->>T: ordered spans
+  T-->>U: whole journey

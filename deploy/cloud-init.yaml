@@ -1,0 +1,16 @@
+#cloud-config
+# Oracle Cloud "Create instance" -> Show advanced options -> Management -> Paste cloud-init script
+# Use the Ubuntu 24.04 image and make sure the instance gets a PUBLIC IPv4 address (otherwise nothing downloads).
+# The repository must be public (or use a deploy key).
+package_update: true
+packages: [git, curl, ca-certificates, openssl, iptables-persistent]
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - iptables -I INPUT 6 -p tcp --dport 8080 -j ACCEPT
+  - netfilter-persistent save
+  - git clone https://github.com/dipesh111/shop-app.git /home/ubuntu/app
+  - printf 'JWT_SECRET=%s\nOTLP_ENDPOINT=http://jaeger:4318\n' "$(openssl rand -hex 32)" > /home/ubuntu/app/.env
+  - chown -R ubuntu:ubuntu /home/ubuntu/app
+  - usermod -aG docker ubuntu
+  - cd /home/ubuntu/app && docker compose --profile infra --profile tracing up -d --build --wait
+  - echo "shop stack deployed" > /var/log/shop-deploy.done

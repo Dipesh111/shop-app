@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph Tests["tests/ - 52 numbered cases (TC-xxx-nn)"]
+    UI[ui + e2e]
+    API[api]
+    INT[integration: trace, Kafka, OTel]
+    DB[db]
+  end
+  subgraph Fx["src/fixtures - dependency injection"]
+    PG[Page objects]
+    AC[API clients: Auth, Shop, Trace]
+    DBC[ShopDb]
+    KP[KafkaProbe]
+  end
+  CFG[env + cloud config<br/>global warm-up]
+  Tests --> Fx
+  Fx --> CFG
+  PG --> SUT
+  AC --> SUT
+  DBC --> PGDB[(Postgres)]
+  KP --> KAFKA[(Kafka)]
+  SUT[Deployed shop :8080]
+  CFG --> RUN{Where?}
+  RUN --> L[Local + docker compose]
+  RUN --> J[Jenkins]
+  RUN --> GH[GitHub Actions]
+  RUN --> C[BrowserStack / LambdaTest]

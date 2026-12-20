@@ -1,0 +1,8 @@
+flowchart LR
+  D[Push to GitHub] --> CI[CI: typecheck, syntax,<br/>full stack on runner, tests]
+  CI --> M{main?}
+  M -- yes --> DEP[SSH deploy to free VM<br/>update.sh]
+  DEP --> SM[Smoke tests vs live URL]
+  SM --> R[(Reports + traces)]
+  JK[Jenkins job<br/>TEST_ENV local or qa] --> R
+  JK -. cloud grid .-> CL[BrowserStack / LambdaTest]

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop - Orders</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card wide">
+    <header>
+      <h1>Place an order</h1>
+      <div>
+        <span data-test="current-user"></span>
+        <button type="button" class="secondary" data-test="logout-button">Logout</button>
+      </div>
+    </header>
+
+    <form id="order-form" novalidate>
+      <div class="row">
+        <label>Product
+          <select data-test="product-select" aria-label="Product"></select>
+        </label>
+        <label>Quantity
+          <input data-test="quantity-input" type="number" value="1" aria-label="Quantity">
+        </label>
+        <label>Card number
+          <input data-test="card-input" value="4242 4242 4242 4242" aria-label="Card number">
+        </label>
+      </div>
+      <p class="muted" data-test="stock-info"></p>
+      <button type="submit" data-test="place-order-button">Place order</button>
+      <p class="error" data-test="order-error" role="alert" hidden></p>
+      <p class="muted">Last order: <strong data-test="last-order-id"></strong></p>
+    </form>
+
+    <h2>My orders</h2>
+    <ul id="orders-list" data-test="orders-list"></ul>
+  </main>
+  <script src="/shop.js"></script>
+</body>
+</html>

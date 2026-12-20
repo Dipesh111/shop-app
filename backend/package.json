@@ -1,0 +1,15 @@
+{
+  "name": "shop-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event-driven demo shop (gateway + 6 services, Kafka, Postgres) - system under test",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.13.1"
+  },
+  "engines": { "node": ">=20" }
+}
