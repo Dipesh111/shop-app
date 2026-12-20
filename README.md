@@ -43,3 +43,7 @@ ssh -i <key> -N -L 15432:localhost:5432 -L 29092:localhost:29092 -L 16686:localh
 ## Deploy to a free VM
 
 See `deploy/cloud-init.yaml` (Oracle Cloud Always Free, Ubuntu 24.04, must have a public IPv4 address).
+
+Happy learning!!
+
+CI demo change.
