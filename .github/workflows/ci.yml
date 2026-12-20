@@ -3,8 +3,7 @@ name: CI
 # then run the automation suite (kept in a SEPARATE repo) against it.
 on:
   pull_request:
-  push:
-    branches-ignore: [main]
+  workflow_dispatch:
 
 env:
   TEST_REPO: dipesh111/pw-framework        # <- the test-automation repository
